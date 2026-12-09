@@ -1,0 +1,13 @@
+{
+  "name": "cinebook-ui-check",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "pretest": "npm run build --prefix ..",
+    "test": "node journey.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "29.1.1"
+  }
+}
