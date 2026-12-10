@@ -21,16 +21,19 @@ export function SignIn({ register = false }) {
     try {
       if (register) {
         await api.post("/auth/register", {
-          name: b.name,
-          email: b.email,
+          name: String(b.name || "").trim(),
+          email: String(b.email || "").trim(),
           password: b.password,
         });
         notify("Account created. Sign in to book.");
         nav("/login");
       } else {
-        const u = await login(b);
+        const u = await login({
+          email: String(b.email || "").trim(),
+          password: b.password,
+        });
         notify("Welcome, " + u.name.split(" ")[0] + ".");
-        nav(u.role === "admin" ? "/admin" : location.state?.from || "/", {
+        nav(u.role === "admin" ? "/admin" : location.state?.from || "/movies", {
           replace: true,
         });
       }

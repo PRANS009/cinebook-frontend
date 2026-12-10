@@ -136,8 +136,9 @@ await wait(
 fill("email", "browser@example.com");
 fill("password", "Browser@123");
 await click("Sign in", "button");
-await wait(() => w.location.pathname === "/", "sign in");
-await click("Book tickets", ".hero a");
+await wait(() => w.location.pathname === "/movies", "sign in");
+await wait(() => d.querySelector(".film a"), "movies after sign in");
+d.querySelector(".film a").click();
 await wait(() => d.querySelector("#shows .panel button"), "showtimes");
 d.querySelector("#shows .panel button").click();
 await click("Book tickets", "#shows a");

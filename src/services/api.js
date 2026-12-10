@@ -9,7 +9,7 @@ const baseURL = rawApiUrl
 
 export const api = axios.create({
   baseURL,
-  timeout: 15000,
+  timeout: 60000,
 });
 
 api.interceptors.request.use((config) => {
@@ -19,7 +19,14 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (r) => r.data.data,
+  (r) => {
+    if (!r.data || typeof r.data !== "object" || !("data" in r.data)) {
+      throw new Error(
+        "Cannot reach CineBook. Check your connection and try again.",
+      );
+    }
+    return r.data.data;
+  },
   (error) => {
     const token = sessionStorage.getItem("cinebook-token");
     if (

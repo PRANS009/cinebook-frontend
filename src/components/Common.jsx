@@ -72,7 +72,7 @@ export function Header() {
           </NavLink>
           <NavLink to="/movies">Movies</NavLink>
           <NavLink to={user?.role === "admin" ? "/admin" : "/bookings"}>
-            {user?.role === "admin" ? "Dashboard" : "My bookings"}
+            {user?.role === "admin" ? "Admin Dashboard" : "My bookings"}
           </NavLink>
         </nav>
         <form
